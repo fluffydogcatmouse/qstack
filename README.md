@@ -29,25 +29,19 @@ qstack 是一套中文 agent 工程技能，改编自 [pstack](https://github.co
 
 qstack 是纯 skills 目录，不依赖插件机制。任何从技能目录读取 `SKILL.md` 的 agent 都可以用。
 
-Claude Code：
-
 ```bash
 ./scripts/install.sh
 ```
 
-脚本把 `skills/q-*` 软链到 `~/.claude/skills/`。目标目录可以用 `QSTACK_SKILLS_DIR` 覆盖：
+脚本把 `skills/q-*` 软链到 `~/.agents/skills/`。这是 qstack 唯一支持的安装位置。需要安装到其他位置时，用 `npx skills` 管理。
+
+移除：
 
 ```bash
-QSTACK_SKILLS_DIR=/path/to/skills ./scripts/install.sh
+find ~/.agents/skills -maxdepth 1 -type l -name 'q-*' -delete
 ```
 
-卸载：
-
-```bash
-./scripts/install.sh uninstall
-```
-
-卸载只删除指向本仓库的软链，不会动其他技能。
+只删除软链，不会动真实目录和其他技能。
 
 ## 使用
 

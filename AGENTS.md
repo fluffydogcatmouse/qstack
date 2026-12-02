@@ -9,7 +9,7 @@
 ├── README.md
 ├── LICENSE
 ├── AGENTS.md
-├── scripts/install.sh        # 把技能软链到 agent 的技能目录
+├── scripts/install.sh        # 把技能软链到 ~/.agents/skills
 └── skills/
     ├── q-mode/               # 调度入口和核心工作流
     │   ├── SKILL.md

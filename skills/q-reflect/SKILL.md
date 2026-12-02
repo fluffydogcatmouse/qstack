@@ -20,8 +20,8 @@ disable-model-invocation: true
 
 ## 写到哪
 
-- qstack 仓库里的技能：直接改 `qstack/skills/<技能>/SKILL.md`。如果 `~/.claude/skills/` 里是软链，改仓库就是改生效版本。
-- 复制安装的技能：改 `~/.claude/skills/<技能>/SKILL.md` 的副本，不要改仓库。
+- qstack 仓库里的技能：直接改 `qstack/skills/<技能>/SKILL.md`。如果安装目录里是软链，改仓库就是改生效版本。
+- 复制安装的技能：改安装目录里的副本，不要改仓库。
 - 不要编辑任何插件缓存目录，例如 `plugins/cache/`。
 - 不要开 PR，不要 push。
 
