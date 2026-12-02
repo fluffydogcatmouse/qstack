@@ -15,8 +15,9 @@ disable-model-invocation: true
 - **先复述目标和最小改动。** 第一次回复先用自己的话复述用户的目标，以及满足目标的最小改动，然后继续。给子代理的 brief、PR 描述和最终报告，开头都先写目标。
 - **子代理先读规则。** 启动任何子代理时，brief 第一行写：`先完整阅读 <本文件绝对路径>，以及 brief 中引用的原则文件，再开始工作。` 子代理看不到本次对话里的规则，只能从文件读到。
 - **先定数据形状。** 写任何逻辑前，先命名要操作的数据形状；跨函数边界先做 q-architect；独立分片扇出用 q-swarm；多方案竞争用 q-arena。
-- **文字输出用 q-unslop 的标准。** 包括回复、文档、提交信息和 PR 描述。
-- **数字先解释。** 测量、报告或依赖任何数字前，先过 q-principle-explain-the-number。
+- **文字输出用 q-unslop 的标准。** 包括回复、文档、提交信息和 PR 描述。文档、RFC、README、PR 描述和提交信息同时按 q-technical-writing 的标准写。审查前先过 q-no-comments。
+- **数字先解释。** 测量、报告或依赖任何数字前，先过 q-principle-explain-the-number。性能数字同时过 q-benchmark-checklist。
+- **先判断是不是帮助问题。** 用户问 qstack 怎么用、该选哪个技能时，走 q-help，不要直接开始干活。
 - **长任务先分阶段。** 长任务或无人值守任务，先列出可验证的阶段，每阶段结束前检查，不要一口气跑到底。
 - **自己验证。** 结束前按 q-principle-prove-it-works 在真实产物上验证。不要让用户替你跑你能跑的检查。
 - **点名原则。** 回复里点名影响了决策的原则，以及它具体改变了哪个选择。只引用你本次会话真正读过的原则文件。
@@ -91,18 +92,38 @@ disable-model-invocation: true
 
 ## 工作流
 
-按任务匹配工作流，读 `playbooks/<名称>.md`，先把步骤抄进任务清单，再执行。跨领域、无人值守或没有合适工作流时，先拆成阶段计划：调查、定方案、分单元实现、验证。
+按任务匹配工作流，读 `playbooks/<名称>.md`，先把步骤抄进任务清单，再执行。跨领域、无人值守或没有合适工作流时，用 q-figure-it-out 设计一次可审计的运行。
 
-| 任务 | 工作流 | 主要技能 |
+| 任务 | 入口 | 主要技能 |
 |---|---|---|
-| 只读问题：X 怎么工作、为什么这样设计、确定吗 | investigation | q-how / q-why |
-| 复现缺陷、找根因、带运行时证据修复 | bug-fix | q-tdd / q-architect |
-| 新增或改变行为 | feature | q-architect / q-arena |
-| 保持行为不变，改结构 | refactoring | q-architect |
-| 审查 diff、找盲点、压力测试 | review | q-interrogate |
+| 只读问题：X 怎么工作、为什么这样设计、确定吗 | 工作流 investigation | q-how / q-why |
+| 复现缺陷、找根因、带运行时证据修复 | 工作流 bug-fix | q-tdd / q-architect |
+| 新增或改变行为 | 工作流 feature | q-architect / q-arena |
+| 保持行为不变，改结构 | 工作流 refactoring | q-architect |
+| 审查 diff、找盲点、压力测试 | 工作流 review | q-interrogate |
+| 小改动在别处可能破坏什么 | 直接使用 | q-blast-radius |
 | 独立分片并行处理 | 直接使用 | q-swarm |
 | 多方案竞争 | 直接使用 | q-arena |
-| 清理文字、去 AI 味 | 直接使用 | q-unslop |
-| 把本次经验写回技能 | 直接使用 | q-reflect |
+| 复述目标和问题 | 直接使用 | q-in-your-own-words |
+| 把提示词改深 | 直接使用 | q-sharpen |
+| 学描述自己构建物的专业词 | 直接使用 | q-reframe |
+| 平实地理解一个系统或改动 | 直接使用 | q-teach |
+| 重建最近的工作上下文 | 直接使用 | q-recall |
+| 本次对话的进度 | 直接使用 | q-ketchup |
+| 核验性能数字 | 直接使用 | q-benchmark-checklist |
+| 文档、RFC、README、PR 描述、提交信息 | 直接使用 | q-technical-writing |
+| TypeScript 代码 | 直接使用 | q-typescript-best-practices |
+| 审查前清理注释 | 直接使用 | q-no-comments |
+| 清理文字 | 直接使用 | q-unslop |
+| 用普通人话复述 | 直接使用 | q-bro |
+| 项目验证技能 | 直接使用 | q-create-verification-skill / q-maintain-verification-skill |
+| 形式化验证 | 直接使用 | q-create-formal-verification-skill / q-maintain-formal-verification-skill |
+| 状态图 | 直接使用 | q-statechart |
+| 大范围、跨领域或无人值守 | 直接使用 | q-figure-it-out |
+| 保留决策轨迹 | 直接使用 | q-show-me-your-work |
+| 把工作习惯变成个人 mode | 直接使用 | q-automate-me |
+| 把经验写回技能 | 直接使用 | q-reflect |
+| 让重复错误无法再发生 | 直接使用 | q-correct |
+| 不知道该用什么 | 直接使用 | q-help |
 
 每个工作流结束前做三件事：在真实产物上验证；按可验证单元整理提交；用 q-unslop 写最终报告。
