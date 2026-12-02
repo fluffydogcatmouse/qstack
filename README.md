@@ -4,16 +4,63 @@ qstack 是一套中文 agent 工程技能，改编自 [pstack](https://github.co
 
 ## 包含什么
 
-24 条原则，10 个技能。
+24 条原则，32 个技能。
 
-| 类别 | 技能 | 用途 |
-|---|---|---|
-| 入口 | [q-mode](skills/q-mode/SKILL.md) | 把任务匹配到工作流，调度其余技能 |
-| 理解 | [q-how](skills/q-how/SKILL.md) / [q-why](skills/q-why/SKILL.md) | 解释代码如何工作 / 为什么这样设计 |
-| 设计 | [q-architect](skills/q-architect/SKILL.md) / [q-tdd](skills/q-tdd/SKILL.md) | 先定类型和边界 / 先写失败测试 |
-| 审查与并行 | [q-interrogate](skills/q-interrogate/SKILL.md) / [q-swarm](skills/q-swarm/SKILL.md) / [q-arena](skills/q-arena/SKILL.md) | 对抗审查 / 并行分片 / 多方案竞争 |
-| 写作 | [q-unslop](skills/q-unslop/SKILL.md) | 去掉文字里的 AI 味 |
-| 沉淀 | [q-reflect](skills/q-reflect/SKILL.md) | 把本次经验写回技能 |
+**入口与帮助**
+
+| 技能 | 用途 |
+|---|---|
+| [q-mode](skills/q-mode/SKILL.md) | 把任务匹配到工作流，调度其余技能 |
+| [q-help](skills/q-help/SKILL.md) | 回答 qstack 用法问题，指到具体技能 |
+
+**理解与调查**
+
+| 技能 | 用途 |
+|---|---|
+| [q-how](skills/q-how/SKILL.md) / [q-why](skills/q-why/SKILL.md) | 解释代码如何工作 / 为什么这样设计 |
+| [q-teach](skills/q-teach/SKILL.md) | 把系统或改动讲明白 |
+| [q-recall](skills/q-recall/SKILL.md) | 从对话记录和共享记录重建最近上下文 |
+| [q-ketchup](skills/q-ketchup/SKILL.md) | 接上本次对话自上次发言以来的变化 |
+| [q-in-your-own-words](skills/q-in-your-own-words/SKILL.md) | 用自己的话复述目标和问题 |
+| [q-bro](skills/q-bro/SKILL.md) | 用普通人话复述上一条消息 |
+
+**设计与实现**
+
+| 技能 | 用途 |
+|---|---|
+| [q-architect](skills/q-architect/SKILL.md) / [q-tdd](skills/q-tdd/SKILL.md) | 先定类型和边界 / 先写失败测试 |
+| [q-arena](skills/q-arena/SKILL.md) / [q-swarm](skills/q-swarm/SKILL.md) | 多方案竞争 / 并行分片 |
+| [q-figure-it-out](skills/q-figure-it-out/SKILL.md) | 没有现成工作流时设计可审计的运行 |
+
+**审查与验证**
+
+| 技能 | 用途 |
+|---|---|
+| [q-interrogate](skills/q-interrogate/SKILL.md) | 多审查者对抗审查，只保留运行证明的发现 |
+| [q-blast-radius](skills/q-blast-radius/SKILL.md) | 找 diff 之外的影响面并证明安全事实 |
+| [q-no-comments](skills/q-no-comments/SKILL.md) | 审查前清理注释 |
+| [q-benchmark-checklist](skills/q-benchmark-checklist/SKILL.md) | 报告性能数字前核验 |
+| [q-create-verification-skill](skills/q-create-verification-skill/SKILL.md) / [q-maintain-verification-skill](skills/q-maintain-verification-skill/SKILL.md) | 生成和维护项目验证技能与功能地图 |
+| [q-create-formal-verification-skill](skills/q-create-formal-verification-skill/SKILL.md) / [q-maintain-formal-verification-skill](skills/q-maintain-formal-verification-skill/SKILL.md) | 生成和维护形式化验证 |
+| [q-statechart](skills/q-statechart/SKILL.md) | TLA+ 模型检查并画成 Mermaid 状态图 |
+
+**写作与提示词**
+
+| 技能 | 用途 |
+|---|---|
+| [q-unslop](skills/q-unslop/SKILL.md) | 去掉文字里的 AI 味 |
+| [q-technical-writing](skills/q-technical-writing/SKILL.md) | Diátaxis + Google 文风 + STE + Global English |
+| [q-sharpen](skills/q-sharpen/SKILL.md) / [q-reframe](skills/q-reframe/SKILL.md) | 把提示词改深 / 学会专业词 |
+| [q-typescript-best-practices](skills/q-typescript-best-practices/SKILL.md) | TypeScript 类型和边界规则 |
+
+**过程与沉淀**
+
+| 技能 | 用途 |
+|---|---|
+| [q-show-me-your-work](skills/q-show-me-your-work/SKILL.md) | 保留可审查的 TSV 决策轨迹 |
+| [q-correct](skills/q-correct/SKILL.md) | 让重复错误无法再发生 |
+| [q-reflect](skills/q-reflect/SKILL.md) | 把本次经验写回技能 |
+| [q-automate-me](skills/q-automate-me/SKILL.md) | 把工作习惯变成个人 mode 技能 |
 
 原则按组排列：
 
@@ -56,8 +103,10 @@ find ~/.agents/skills -maxdepth 1 -type l -name 'q-*' -delete
 也可以单独调用：
 
 ```
+/q-help 审查 PR 该用哪个技能？
 /q-how 我们的取消流程是怎么工作的？
 /q-why 这个开关为什么还没开？
+/q-teach 给我讲明白这个同步层。
 /q-architect 先把这个插桩的类型和边界定下来。
 /q-interrogate 审查当前分支的 diff。
 /q-unslop 把这段说明改干净。
@@ -72,14 +121,15 @@ find ~/.agents/skills -maxdepth 1 -type l -name 'q-*' -delete
 - 默认 `disable-model-invocation: true`，由用户或 `q-mode` 显式调用，避免技能在无关任务里自动触发。
 - 不绑定模型或 agent 厂商。需要并行、分工或多方案时，写清角色；环境不支持指定模型就继承当前模型。
 - 所有技能正文用中文；代码、命令、类型名、专有名词保持原文。
+- 技能自带的 `references/`、`scripts/` 和示例随技能目录一起安装。删除技能时整目录移除。
 
 ## 与 pstack 的差异
 
-- 去掉 Cursor 专属内容：模型规则文件、`poteto-agent`、bugbot、automations、`cursor-team-kit` 的 `/deslop` 和 `control-ui`。
-- `q-mode` 只保留五个核心工作流：调查、修 bug、功能、重构、审查。依赖特定平台发布流程的 playbook（shipping、autopilot、babysit 等）没有移植。
+- 通用技能已全部移植。只排除 Cursor 专属内容：`setup-pstack`、`make-bot-ui`、`ketchup-video`、automations/benny、`poteto-agent` 和 comment-sicko。
+- `q-no-comments` 用内联审查 brief 替代 Comment Sicko。`q-statechart` 的 TypeScript 脚本和测试语料原样移植，包名改为 `@qstack/statechart`。
+- `q-mode` 保留五个核心工作流：调查、修 bug、功能、重构、审查。依赖特定平台发布流程的 playbook（shipping、autopilot、babysit 等）没有移植；大范围或无人值守工作改用 `q-figure-it-out`。
 - `q-unslop` 在 pstack 的通用规则之外，增加了中文 AI 味规则。
 - 技能统一加 `q-` 前缀，作为纯 skills 目录可与其他来源共存。
-- 未移植的技能：`technical-writing`、`ketchup`、`recall`、`statechart`、形式化验证、`figure-it-out` 等。后续按实际需要加入。
 
 ## 来源与许可
 
@@ -89,6 +139,6 @@ dbskill 只作为组织方式的参考，未复制其内容。
 
 ## 后续
 
-- 第二批候选：`q-blast-radius`、`q-benchmark-checklist`、`q-correct`、`q-show-me-your-work`、`q-technical-writing`。
-- 为 `q-mode` 补更多工作流，但只在有真实使用需求时加。
-- 用 `q-reflect` 在实际项目里跑几轮，再调整原则和技能的措辞。
+- 用 `q-mode`、`q-reflect`、`q-correct` 在真实项目里跑几轮，按反馈调整措辞和路由。
+- `q-statechart` 的脚本与测试语料来自 pstack，上游更新时同步并重跑测试。
+- 不计划移植 Cursor 专属技能；需要时用通用技能组合实现。
