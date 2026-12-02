@@ -51,7 +51,7 @@ find ~/.agents/skills -maxdepth 1 -type l -name 'q-*' -delete
 /q-mode 修复这个 PR 里的滚动漂移，先复现再改。
 ```
 
-`q-mode` 会匹配工作流，调度 `q-how`、`q-architect`、`q-tdd`、`q-interrogate` 等技能，并按原则索引检查工作质量。
+`q-mode` 会匹配工作流，调度 `q-how`、`q-architect`、`q-tdd`、`q-interrogate` 等技能，并按原则索引检查工作质量。内置工作流：调查、修 bug、功能、重构、审查、收尾。
 
 也可以单独调用：
 
