@@ -123,7 +123,7 @@ find ~/.agents/skills -maxdepth 1 -type l -name 'q-*' -delete
 - 所有技能正文用中文；代码、命令、类型名、专有名词保持原文。
 - 技能自带的 `references/`、`scripts/` 和示例随技能目录一起安装。删除技能时整目录移除。
 
-## 与上游项目的差异
+## 与 pstack 的差异
 
 - 通用技能已全部移植。只排除 Cursor 专属内容：模型配置、Bot UI、视频回顾、automations/benny、Cursor 子代理包装和评论审查 agent。
 - `q-no-comments` 用内联审查 brief 替代 Comment Sicko。`q-statechart` 的 TypeScript 脚本和测试语料原样移植，包名改为 `@qstack/statechart`。
@@ -140,5 +140,5 @@ dbskill 只作为组织方式的参考，未复制其内容。
 ## 后续
 
 - 用 `q-mode`、`q-reflect`、`q-correct` 在真实项目里跑几轮，按反馈调整措辞和路由。
-- `q-statechart` 的脚本与测试语料来自上游项目，上游更新时同步并重跑测试。
+- `q-statechart` 的脚本与测试语料来自 pstack，上游更新时同步并重跑测试。
 - 不计划移植 Cursor 专属技能；需要时用通用技能组合实现。
