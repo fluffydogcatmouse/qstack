@@ -85,7 +85,7 @@ qstack 是纯 skills 目录，任何读取 `SKILL.md` 的 agent 都能用。不�
 - q-recall 跨最近多段对话重建上下文。q-ketchup 只覆盖本次对话自用户上一条消息以来的变化。
 - q-figure-it-out 为没有现成工作流的任务设计一次严格的运行。q-mode 负责匹配现有工作流。
 
-qstack 没有的东西：Cursor 专属的 `setup-pstack`、`make-bot-ui`、`ketchup-video`、automations 和评论审查 agent 没有移植。需要时按 qstack 的通用技能组合实现。
+qstack 没有的东西：Cursor 专属的模型配置、Bot UI、视频回顾、automations 和评论审查 agent 没有移植。需要时按 qstack 的通用技能组合实现。
 
 ## 工作流与原则
 
